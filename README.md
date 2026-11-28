@@ -48,6 +48,7 @@ npm run deploy
 - [`src/components/iso-icon.tsx`](./src/components/iso-icon.tsx): reusable isometric icon treatment.
 - [`src/index.css`](./src/index.css): Tailwind theme tokens plus the small amount of CSS needed for the isometric planes and reveal motion.
 - `public/aegis-logo.png`: transparent AEGIS logo from the public system repository; `public/aegis-logo-favicon.png` is its resized transparent favicon and header mark.
+- The hero uses `public/figures/kis-t.png` as an explicitly labeled archived interface preview.
 
 Use <https://aegis.mncuchiinhuttt.dev/> as the public project entry point. The hero and footer link to the published AEGIS source repository with a GitHub logomark. Paper and supplementary PDFs remain pending publication; releasing the source does not publish those files.
 

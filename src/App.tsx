@@ -490,49 +490,56 @@ export function App() {
       <main id="top">
         <section className="hero section-anchor">
           <div className="container hero-panel reveal is-visible">
-            <div className="hero-spark hero-spark-one" />
-            <div className="hero-spark hero-spark-two" />
+            <div className="hero-intro">
               <div className="hero-copy">
-              <img className="hero-logo" src="/aegis-logo.png" alt="" width="116" height="116" />
-              <div className="acceptance-pill">
-                <Award className="icon-small" />
-                <span>Submitted to MultiMedia Modeling (MMM 2027) · Video Browser Showdown Extended Demo</span>
-              </div>
-
-              <h1>
-                <span>AEGIS:</span> Adaptive, Evidence-Grounded Interactive Search for Video Moment Retrieval
-              </h1>
-
-              <div className="author-block">
-                <div className="author-list">
-                  {authors.map((author, index) => (
-                    <span key={author.name} className="author-name">
-                      {author.name}
-                      <sup>{author.affiliations.join(",")}</sup>
-                      {index < authors.length - 1 && <span className="author-separator">·</span>}
-                    </span>
-                  ))}
+                <div className="hero-identity">
+                  <img className="hero-logo" src="/aegis-logo.png" alt="" width="64" height="64" />
+                  <div className="acceptance-pill">
+                    <Award className="icon-small" />
+                    <span>Accepted to MMM 2027 · VBS Extended Demo</span>
+                  </div>
                 </div>
-                <div className="affiliation-list">
-                  {affiliations.map((affiliation) => (
-                    <p key={affiliation.id}><sup>{affiliation.id}</sup> {affiliation.name}</p>
-                  ))}
-                </div>
-                <div className="author-note">
-                  Corresponding author: Long Minh Vo (<a href="mailto:long.vo.minh@rmit.edu.vn" className="text-plum hover:underline font-mono">long.vo.minh@rmit.edu.vn</a>)
+                <h1>
+                  <span>AEGIS:</span> Adaptive, Evidence-Grounded Interactive Search for Video Moment Retrieval
+                </h1>
+                <p className="hero-description">
+                  An interactive research system for finding, inspecting, and refining video moments.
+                </p>
+                <div className="hero-actions">
+                  <a className="code-release-notice" href={SOURCE_REPOSITORY_URL} target="_blank" rel="noopener noreferrer" title="View AEGIS source code on GitHub">
+                    <GitHubIcon className="icon-small" /> View source
+                  </a>
+                  <span className="action-button action-outline !border-plum/30 !cursor-default !opacity-75">
+                    <FileText className="icon-small text-plum" /> Paper · preprint pending
+                  </span>
                 </div>
               </div>
-
-              <div className="hero-actions">
-                <span className="action-button action-outline !border-plum/30 !cursor-default !opacity-75">
-                  <FileText className="icon-small text-plum" /> Paper · preprint pending
-                </span>
-                <a className="code-release-notice" href={SOURCE_REPOSITORY_URL} target="_blank" rel="noopener noreferrer" title="View AEGIS source code on GitHub">
-                  <GitHubIcon className="icon-small" /> GitHub
-                </a>
+              <figure className="hero-preview">
+                <div className="hero-preview-frame">
+                  <img src="/figures/kis-t.png" alt="Archived AEGIS search interface showing a text query and video candidates" width="1640" height="972" />
+                </div>
+                <figcaption>Archived system interface · Text-based search</figcaption>
+              </figure>
+            </div>
+            <div className="author-block">
+              <div className="author-list">
+                {authors.map((author, index) => (
+                  <span key={author.name} className="author-name">
+                    {author.name}
+                    <sup>{author.affiliations.join(",")}</sup>
+                    {index < authors.length - 1 && <span className="author-separator">·</span>}
+                  </span>
+                ))}
+              </div>
+              <div className="affiliation-list">
+                {affiliations.map((affiliation) => (
+                  <p key={affiliation.id}><sup>{affiliation.id}</sup> {affiliation.name}</p>
+                ))}
+              </div>
+              <div className="author-note">
+                Corresponding author: Long Minh Vo (<a href="mailto:long.vo.minh@rmit.edu.vn" className="text-plum hover:underline font-mono">long.vo.minh@rmit.edu.vn</a>)
               </div>
             </div>
-
           </div>
         </section>
         {/* Frozen paper abstract */}
