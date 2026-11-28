@@ -465,7 +465,7 @@ export function App() {
         <div className="topbar-container">
           <div className="topbar-inner">
             <a className="brand" href="#top" aria-label="AEGIS home" onClick={(event) => handleSectionNavigation(event, "top")}>
-              <span className="brand-mark" aria-hidden="true"><span /></span>
+              <img className="brand-mark" src="/aegis-logo-favicon.png" alt="" width="36" height="36" />
               <span>AEGIS</span>
             </a>
 
@@ -493,6 +493,7 @@ export function App() {
             <div className="hero-spark hero-spark-one" />
             <div className="hero-spark hero-spark-two" />
               <div className="hero-copy">
+              <img className="hero-logo" src="/aegis-logo.png" alt="" width="116" height="116" />
               <div className="acceptance-pill">
                 <Award className="icon-small" />
                 <span>Submitted to MultiMedia Modeling (MMM 2027) · Video Browser Showdown Extended Demo</span>

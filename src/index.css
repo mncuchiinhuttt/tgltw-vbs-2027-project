@@ -174,40 +174,18 @@ button {
 }
 
 .brand-mark {
-  position: relative;
-  display: grid;
-  width: 28px;
-  height: 28px;
-  place-items: center;
-  border: 1px solid var(--plum);
-  border-radius: 50%;
-  transform: rotate(-25deg);
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  object-fit: contain;
 }
 
-.brand-mark::before,
-.brand-mark::after,
-.brand-mark span {
-  position: absolute;
+.hero-logo {
   display: block;
-  width: 11px;
-  height: 3px;
-  border-radius: 999px;
-  background: var(--plum);
-  content: "";
-}
-
-.brand-mark::before {
-  transform: translateY(-6px) rotate(45deg);
-}
-
-.brand-mark::after {
-  transform: translateY(6px) rotate(-45deg);
-}
-
-.brand-mark span {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
+  width: 116px;
+  height: 116px;
+  margin: 0 auto 20px;
+  object-fit: contain;
 }
 
 .main-nav {
