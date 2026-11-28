@@ -182,9 +182,8 @@ button {
 
 .hero-logo {
   display: block;
-  width: 64px;
-  height: 64px;
-  flex: 0 0 auto;
+  width: min(70%, 360px);
+  height: auto;
   object-fit: contain;
 }
 
@@ -251,32 +250,40 @@ main {
 }
 
 .hero {
-  padding: 40px 0 46px;
+  padding: 0 0 46px;
 }
+
 .hero-panel {
-  overflow: hidden;
-  border: 1px solid rgba(111, 52, 92, 0.14);
-  border-radius: 34px;
-  background: rgba(255, 248, 251, 0.94);
-  box-shadow: var(--shadow);
+  width: 100%;
 }
 
 .hero-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  min-height: calc(100dvh - 68px);
+  grid-template-columns: 38% minmax(0, 1fr);
   align-items: center;
-  gap: clamp(28px, 4vw, 56px);
-  padding: clamp(32px, 4vw, 54px);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(108deg, #fff6fa 0%, #f8e6f1 24%, #be5d95 39%, #36152e 58%, #321b33 100%);
+  background-size: 42px 42px, 42px 42px, auto;
+}
+
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
 }
 
 .hero-copy {
   min-width: 0;
+  padding: clamp(40px, 6vw, 96px);
 }
 
 .hero-identity {
   display: flex;
   align-items: center;
-  gap: 14px;
 }
 
 .acceptance-pill {
@@ -288,68 +295,61 @@ main {
   border: 1px solid rgba(74, 182, 195, 0.26);
   border-radius: 999px;
   padding: 8px 13px;
-  color: #237e8a;
-  background: rgba(96, 219, 234, 0.22);
+  color: #145963;
+  background: #d8f8fb;
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.03em;
 }
 
 .hero h1 {
-  max-width: 680px;
-  margin: 24px 0 18px;
-  color: var(--ink);
+  max-width: 850px;
+  margin: 28px 0 20px;
+  color: #fff8fc;
   font-family: var(--font-display);
-  font-size: clamp(2.35rem, 3.5vw, 3.7rem);
+  font-size: clamp(2.5rem, 4.2vw, 5rem);
   font-weight: 900;
   letter-spacing: -0.055em;
   line-height: 1.05;
 }
 
 .hero h1 span {
-  color: var(--plum);
+  color: #f4a8d0;
 }
 
 .hero-description {
   max-width: 43ch;
   margin: 0;
-  color: #684f62;
+  color: #f1dce9;
   font-size: 16px;
   line-height: 1.6;
 }
 
-.hero-preview {
-  min-width: 0;
-  margin: 0;
+.hero-actions .code-release-notice {
+  border-color: #fff;
+  color: #321b33;
+  background: #fff;
 }
 
-.hero-preview-frame {
-  overflow: hidden;
-  aspect-ratio: 2.1;
-  border: 8px solid white;
-  border-radius: 18px;
-  background: #f2edf2;
-  box-shadow: 0 18px 46px rgba(99, 33, 77, 0.16);
+.hero-actions .code-release-notice:hover,
+.hero-actions .code-release-notice:focus-visible {
+  border-color: #f4a8d0;
+  color: #63214d;
 }
 
-.hero-preview-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
+.hero-actions .code-release-notice:focus-visible {
+  outline-color: #fff;
 }
 
-.hero-preview figcaption {
-  margin-top: 12px;
-  color: #725a6c;
-  font-size: 12px;
-  font-weight: 700;
+.hero-actions .action-outline {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff8fc;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .author-block {
-  padding: 23px clamp(32px, 4vw, 54px) 27px;
-  border-top: 1px solid var(--line);
+  padding: 26px clamp(24px, 5vw, 80px) 30px;
+  background: #fff8fb;
 }
 
 .author-list {
@@ -477,13 +477,25 @@ main {
   background: var(--cyan-soft);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .hero-intro {
     grid-template-columns: 1fr;
+    align-items: stretch;
+    min-height: calc(100dvh - 136px);
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      #36152e;
+    background-size: 42px 42px;
   }
 
-  .hero-preview {
-    max-width: 680px;
+  .hero-visual {
+    padding: 28px 24px;
+    background: linear-gradient(120deg, #fff6fa, #f0c4dd);
+  }
+
+  .hero-logo {
+    width: min(38%, 150px);
   }
 }
 
@@ -1819,16 +1831,6 @@ tbody tr:hover td {
 }
 
 /* Hero & Abstract specialized staggered entrance animations */
-@keyframes heroCardEnter {
-  from {
-    opacity: 0;
-    transform: translateY(28px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 
 @keyframes heroItemFadeUp {
   from {
@@ -1841,25 +1843,6 @@ tbody tr:hover td {
   }
 }
 
-.hero-panel.is-visible {
-  animation: heroCardEnter 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.hero-panel.is-visible .acceptance-pill {
-  animation: heroItemFadeUp 750ms cubic-bezier(0.16, 1, 0.3, 1) 100ms forwards;
-}
-
-.hero-panel.is-visible h1 {
-  animation: heroItemFadeUp 800ms cubic-bezier(0.16, 1, 0.3, 1) 220ms forwards;
-}
-
-.hero-panel.is-visible .author-block {
-  animation: heroItemFadeUp 850ms cubic-bezier(0.16, 1, 0.3, 1) 340ms forwards;
-}
-
-.hero-panel.is-visible .hero-actions {
-  animation: heroItemFadeUp 850ms cubic-bezier(0.16, 1, 0.3, 1) 460ms forwards;
-}
 
 @keyframes abstractPanelEnter {
   from {
@@ -1962,16 +1945,11 @@ tbody tr:hover td {
   }
 
   .hero {
-    padding: 16px 0 32px;
+    padding: 0 0 32px;
   }
 
-  .hero-panel {
-    border-radius: 24px;
-  }
-
-  .hero-intro {
-    gap: 24px;
-    padding: 24px 20px;
+  .hero-copy {
+    padding: 30px 24px 36px;
   }
 
   .author-block {
@@ -2018,6 +1996,7 @@ tbody tr:hover td {
   }
 
   .hero-actions {
+    align-items: stretch;
     flex-direction: column;
     width: 100%;
     gap: 10px;

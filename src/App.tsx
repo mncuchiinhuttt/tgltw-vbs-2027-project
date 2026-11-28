@@ -489,11 +489,13 @@ export function App() {
       </header>
       <main id="top">
         <section className="hero section-anchor">
-          <div className="container hero-panel reveal is-visible">
+          <div className="hero-panel">
             <div className="hero-intro">
+              <div className="hero-visual" aria-hidden="true">
+                <img className="hero-logo" src="/aegis-logo.png" alt="" width="360" height="360" />
+              </div>
               <div className="hero-copy">
                 <div className="hero-identity">
-                  <img className="hero-logo" src="/aegis-logo.png" alt="" width="64" height="64" />
                   <div className="acceptance-pill">
                     <Award className="icon-small" />
                     <span>Accepted to MMM 2027 · VBS Extended Demo</span>
@@ -509,17 +511,11 @@ export function App() {
                   <a className="code-release-notice" href={SOURCE_REPOSITORY_URL} target="_blank" rel="noopener noreferrer" title="View AEGIS source code on GitHub">
                     <GitHubIcon className="icon-small" /> View source
                   </a>
-                  <span className="action-button action-outline !border-plum/30 !cursor-default !opacity-75">
-                    <FileText className="icon-small text-plum" /> Paper · preprint pending
+                  <span className="action-button action-outline">
+                    <FileText className="icon-small" /> Paper · preprint pending
                   </span>
                 </div>
               </div>
-              <figure className="hero-preview">
-                <div className="hero-preview-frame">
-                  <img src="/figures/kis-t.png" alt="Archived AEGIS search interface showing a text query and video candidates" width="1640" height="972" />
-                </div>
-                <figcaption>Archived system interface · Text-based search</figcaption>
-              </figure>
             </div>
             <div className="author-block">
               <div className="author-list">
