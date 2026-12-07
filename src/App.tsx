@@ -592,8 +592,8 @@ export function App() {
               </div>
               <div className="demo-video-frame-wrap">
                 <DemoVideoPlayer
-                  src="/videos/demo-v1/playlist.m3u8"
-                  poster="/videos/demo-v1/poster.webp"
+                  src="/videos/demo-v2/playlist.m3u8"
+                  poster="/videos/demo-v2/poster.webp"
                   title="AEGIS MMM 2027 / VBS 2027 system walkthrough video"
                   durationLabel="02:14"
                   qualityLabel="1080p60"

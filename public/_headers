@@ -1,10 +1,14 @@
-/videos/demo-v1/*.ts
-  Content-Type: video/mp2t
+/videos/demo-v2/*.m4s
+  Content-Type: video/iso.segment
   Cache-Control: public, max-age=31536000, immutable
 
-/videos/demo-v1/*.m3u8
+/videos/demo-v2/*.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/videos/demo-v2/*.m3u8
   Content-Type: application/vnd.apple.mpegurl
   Cache-Control: public, max-age=3600
 
-/videos/demo-v1/*.webp
+/videos/demo-v2/*.webp
   Cache-Control: public, max-age=31536000, immutable

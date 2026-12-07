@@ -350,6 +350,9 @@ export function DemoVideoPlayer({
     const onTimeUpdate = () => {
       if (cancelled || isScrubbingRef.current) return
       setCurrentTime(video.currentTime)
+      if (!video.paused && video.readyState >= 3) {
+        setIsBuffering(false)
+      }
       updateBuffered()
     }
 
@@ -437,6 +440,7 @@ export function DemoVideoPlayer({
         const hls = new HlsCtor({
           maxBufferLength: 15,
           maxMaxBufferLength: 30,
+          nudgeMaxRetry: 5,
         })
         hlsInstance = hls
 
