@@ -597,6 +597,7 @@ export function App() {
                   title="AEGIS MMM 2027 / VBS 2027 system walkthrough video"
                   durationLabel="02:14"
                   qualityLabel="1080p60"
+                  initialDurationSeconds={133.9}
                 />
               </div>
             </div>
