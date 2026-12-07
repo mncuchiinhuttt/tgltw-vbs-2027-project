@@ -15,11 +15,13 @@ import {
   Film,
   Layers,
   MessageSquare,
+  Play,
   Search,
   ShieldCheck,
   Sliders,
   type LucideIcon,
 } from "lucide-react"
+import { DemoVideoPlayer } from "./components/demo-video-player"
 import { GitHubIcon } from "./components/github-icon"
 
 const SHOW_BIBTEX_CITATION = false
@@ -471,6 +473,7 @@ export function App() {
 
             <nav className="main-nav" aria-label="Primary navigation">
               <a href="#abstract" onClick={(event) => handleSectionNavigation(event, "abstract")}>Abstract</a>
+              <a href="#demo" onClick={(event) => handleSectionNavigation(event, "demo")}>Demo</a>
               <a href="#pillars" onClick={(event) => handleSectionNavigation(event, "pillars")}>Pillars</a>
               <a href="#system-flow" onClick={(event) => handleSectionNavigation(event, "system-flow")}>Pipeline</a>
               <a href="#topology" onClick={(event) => handleSectionNavigation(event, "topology")}>Topology</a>
@@ -510,6 +513,13 @@ export function App() {
                 <div className="hero-actions">
                   <a className="code-release-notice" href={SOURCE_REPOSITORY_URL} target="_blank" rel="noopener noreferrer" title="View AEGIS source code on GitHub">
                     <GitHubIcon className="icon-small" /> View source
+                  </a>
+                  <a
+                    className="action-button action-plum demo-hero-cta"
+                    href="#demo"
+                    onClick={(event) => handleSectionNavigation(event, "demo")}
+                  >
+                    <Play className="icon-small" fill="currentColor" /> Watch Demo
                   </a>
                   <span className="action-button action-outline">
                     <FileText className="icon-small" /> Paper · preprint pending
@@ -560,6 +570,36 @@ export function App() {
                 The project page (<a href="https://aegis.mncuchiinhuttt.dev/">https://aegis.mncuchiinhuttt.dev/</a>) provides supplementary specifications and will announce the public code release.
               </p>
             </article>
+          </div>
+        </section>
+
+        {/* Video Walkthrough */}
+        <section id="demo" className="section-anchor content-section demo-video-section">
+          <div className="container">
+            <div className="section-heading centered reveal">
+              <span className="eyebrow">SYSTEM WALKTHROUGH</span>
+              <h2>Video Demonstration</h2>
+              <p>Two-minute overview of the AEGIS interactive video moment retrieval workflow for MMM 2027 / VBS 2027.</p>
+            </div>
+
+            <div className="paper-panel demo-video-panel reveal">
+              <div className="panel-heading-row">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-plum" aria-hidden="true" />
+                  <h3>AEGIS System Walkthrough</h3>
+                </div>
+                <span className="status-chip">02:14 · 1080p60 · On-demand stream</span>
+              </div>
+              <div className="demo-video-frame-wrap">
+                <DemoVideoPlayer
+                  src="/videos/demo-v1/playlist.m3u8"
+                  poster="/videos/demo-v1/poster.webp"
+                  title="AEGIS MMM 2027 / VBS 2027 system walkthrough video"
+                  durationLabel="02:14"
+                  qualityLabel="1080p60"
+                />
+              </div>
+            </div>
           </div>
         </section>
 
